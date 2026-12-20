@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CadenceLock — Rhythm authenticator</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script defer src="app.js"></script>
+</head>
+<body>
+<header><nav aria-label="Tools">
+<strong><span id="logo" aria-hidden="true">▮</span>CadenceLock</strong>
+<button id="help" aria-label="How it works" data-icon="help">How it works</button>
+<button id="historyBtn" aria-label="History" data-icon="history">History</button>
+<span id="status"></span></nav></header>
+<main>
+<div class="intro"><div><h1>Rhythm authenticator</h1>
+<p>Your passphrase and the way you type it are your key.</p></div>
+</div>
+<div class="cards">
+<section>
+<div class="tabs"><button id="enroll" data-icon="finger">Enroll</button><button id="unlock" data-icon="lock">Unlock</button></div>
+<form>
+<h2 id="heading"></h2>
+<p id="guide"></p>
+<div id="progress"><div class="row"><b id="sample"></b><small id="count"></small></div>
+<div class="tracks"><i></i><i></i><i></i></div></div>
+<div class="row"><label for="phrase">Passphrase</label><button type="button" id="clear">Clear</button></div>
+<div class="field"><input type="password" id="phrase" placeholder="Type your passphrase" autocomplete="off" spellcheck="false" aria-describedby="guide feedback"><button type="button" id="eye" aria-label="Show passphrase" data-icon="eye"></button></div>
+<output id="feedback" aria-live="polite"></output>
+<button id="submit"></button>
+</form>
+</section>
+<section class="monitor">
+<div class="row"><h2 data-icon="pulse">Live cadence</h2><small id="state"></small></div>
+<div class="legend"><span>Expected</span><span>Actual</span></div>
+<div id="chart" role="img" aria-label="Waiting for keystrokes"></div>
+<div class="metrics">
+<div>Keystrokes<b id="keys"></b></div>
+<div>Avg. interval<b id="avg"></b></div>
+<div>Similarity<b id="score"></b></div>
+</div>
+</section>
+<section class="settings">
+<div><h3 data-icon="sliders">Matching mode</h3>
+<div class="tabs"><button id="strict">Strict ms</button><button id="normal">Normalized</button></div></div>
+<div><div class="row"><label for="range" data-icon="target">Tolerance</label><b id="percent"></b></div>
+<input id="range" type="range" min="0" max="80" value="25">
+<div class="row"><small>Stricter</small><small id="minimum"></small><small>More forgiving</small></div></div>
+</section>
+</div>
+<footer><span data-icon="shield">Profile stored locally on this device</span><button id="reset">Reset profile</button></footer>
+</main>
+<dialog aria-labelledby="title"><div class="row"><h2 id="title"></h2><button id="close" aria-label="Close">×</button></div><div id="content"></div></dialog>
+</body></html>
